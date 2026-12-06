@@ -26,6 +26,10 @@ def entry_text() -> str:
         raise ValueError(f"entry is {len(text)} chars, must be 1-140")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be exactly one sentence")
+    if "2027" not in text:
+        raise ValueError("entry must name the year 2027")
+    if "  " in text or text != text.strip():
+        raise ValueError("entry must not contain double spaces or padding")
     return text
 
 
